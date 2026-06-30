@@ -1,0 +1,70 @@
+{
+  "room_types": [
+    {
+      "id": "standard-queen",
+      "name": "Standard Queen",
+      "description": "Cozy room with one queen bed, ideal for solo travelers or couples.",
+      "max_occupancy": 2,
+      "bed": "1 Queen",
+      "size_sqft": 280,
+      "features": ["Free Wi-Fi", "43\" Smart TV", "Work desk", "Coffee maker", "Air conditioning", "In-room safe"],
+      "view": "City view",
+      "smoking": false
+    },
+    {
+      "id": "deluxe-king",
+      "name": "Deluxe King",
+      "description": "Spacious room with a king bed and upgraded amenities.",
+      "max_occupancy": 2,
+      "bed": "1 King",
+      "size_sqft": 360,
+      "features": ["Free Wi-Fi", "55\" Smart TV", "Work desk", "Nespresso machine", "Air conditioning", "In-room safe", "Bathrobe & slippers"],
+      "view": "Harbour view",
+      "smoking": false
+    },
+    {
+      "id": "double-queen",
+      "name": "Double Queen",
+      "description": "Comfortable room with two queen beds, great for families or small groups.",
+      "max_occupancy": 4,
+      "bed": "2 Queen",
+      "size_sqft": 400,
+      "features": ["Free Wi-Fi", "55\" Smart TV", "Work desk", "Coffee maker", "Air conditioning", "In-room safe"],
+      "view": "City view",
+      "smoking": false
+    },
+    {
+      "id": "junior-suite",
+      "name": "Junior Suite",
+      "description": "Open-plan suite with a separate living area and king bed.",
+      "max_occupancy": 3,
+      "bed": "1 King + sofa bed",
+      "size_sqft": 520,
+      "features": ["Free Wi-Fi", "65\" Smart TV", "Living area", "Nespresso machine", "Mini bar", "Air conditioning", "In-room safe", "Bathrobe & slippers"],
+      "view": "Harbour view",
+      "smoking": false
+    },
+    {
+      "id": "executive-suite",
+      "name": "Executive Suite",
+      "description": "Premium suite with separate bedroom, lounge, and executive lounge access.",
+      "max_occupancy": 4,
+      "bed": "1 King + sofa bed",
+      "size_sqft": 720,
+      "features": ["Free Wi-Fi", "Two 65\" Smart TVs", "Separate bedroom & lounge", "Nespresso machine", "Mini bar", "Executive lounge access", "Air conditioning", "In-room safe", "Bathrobe & slippers"],
+      "view": "Panoramic harbour view",
+      "smoking": false
+    },
+    {
+      "id": "accessible-king",
+      "name": "Accessible King",
+      "description": "ADA-compliant room with roll-in shower and accessible fixtures.",
+      "max_occupancy": 2,
+      "bed": "1 King",
+      "size_sqft": 340,
+      "features": ["Free Wi-Fi", "43\" Smart TV", "Roll-in shower", "Grab bars", "Lowered fixtures", "Air conditioning", "In-room safe"],
+      "view": "City view",
+      "smoking": false
+    }
+  ]
+}

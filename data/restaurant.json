@@ -1,0 +1,42 @@
+{
+  "outlets": [
+    {
+      "name": "Harbour Table",
+      "type": "Main restaurant",
+      "cuisine": "Contemporary American with Pacific seafood",
+      "location": "Lobby level",
+      "hours": {
+        "breakfast": "6:30 AM – 10:30 AM",
+        "lunch": "12:00 PM – 2:30 PM",
+        "dinner": "5:30 PM – 10:00 PM"
+      },
+      "dress_code": "Smart casual",
+      "reservations": "Recommended for dinner; call concierge or ext. 4100",
+      "sample_menu": [
+        { "item": "Avocado toast with poached eggs", "price": 1200, "category": "Breakfast" },
+        { "item": "Buttermilk pancakes", "price": 1100, "category": "Breakfast" },
+        { "item": "Grilled salmon Caesar", "price": 1750, "category": "Lunch" },
+        { "item": "Wagyu burger & fries", "price": 1900, "category": "Lunch" },
+        { "item": "Pan-seared sea bass", "price": 2800, "category": "Dinner" },
+        { "item": "Filet mignon, 8oz", "price": 3500, "category": "Dinner" },
+        { "item": "Roasted vegetable risotto (v)", "price": 2000, "category": "Dinner" }
+      ]
+    },
+    {
+      "name": "Sunset Bar",
+      "type": "Rooftop bar & lounge",
+      "cuisine": "Cocktails and small plates",
+      "location": "4th floor, by the pool",
+      "hours": { "daily": "4:00 PM – 12:00 AM" },
+      "dress_code": "Casual",
+      "reservations": "Walk-in",
+      "sample_menu": [
+        { "item": "Signature margarita", "price": 1200, "category": "Cocktail" },
+        { "item": "Truffle fries", "price": 950, "category": "Small plate" },
+        { "item": "Ahi tuna tartare", "price": 1450, "category": "Small plate" }
+      ]
+    }
+  ],
+  "breakfast_included_with": ["junior-suite", "executive-suite"],
+  "dietary_options": ["Vegetarian", "Vegan", "Gluten-free", "Nut-free on request"]
+}

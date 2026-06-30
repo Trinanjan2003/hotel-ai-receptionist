@@ -1,0 +1,62 @@
+# ABC Hotel AI Voice Receptionist — full local stack, one command:
+#
+#     docker compose up --build
+#
+# Then open http://localhost:8000
+#
+# Everything here is free and open-source. Works with Docker Engine, Docker
+# Desktop's free tier, or Podman (`podman compose up`). The first run downloads
+# the LLM + speech/embedding models into named volumes, so later runs are fast
+# and fully offline.
+
+services:
+  ollama:
+    image: ollama/ollama:latest        # official, free, open-source LLM runtime
+    container_name: abc-ollama
+    ports:
+      - "11434:11434"                  # optional: expose for host debugging
+    volumes:
+      - ollama-models:/root/.ollama    # cache pulled models across restarts
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    # GPU note: on a machine with NVIDIA + the container toolkit, uncomment to
+    # accelerate local inference (still free). CPU works fine without this.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: abc-receptionist
+    depends_on:
+      ollama:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      # Small + fast default. For more reliable booking/tool-calling, swap to a
+      # bigger model (entrypoint pulls it automatically): qwen2.5:7b or llama3.1:8b.
+      OLLAMA_MODEL: llama3.2:3b
+      CHROMA_DIR: /data/chroma
+      HOTEL_NAME: ABC Hotel
+    volumes:
+      - kb-store:/data/chroma          # persist the vector store
+      - model-cache:/root/.cache       # persist Whisper + MiniLM downloads
+    restart: unless-stopped
+
+volumes:
+  ollama-models:
+  kb-store:
+  model-cache:

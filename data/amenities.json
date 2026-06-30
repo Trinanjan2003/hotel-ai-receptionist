@@ -1,0 +1,14 @@
+{
+  "amenities": [
+    { "name": "Swimming pool", "location": "4th floor rooftop", "hours": "6:00 AM – 10:00 PM", "cost": "Complimentary", "notes": "Heated outdoor pool with sun loungers and towel service." },
+    { "name": "Fitness center", "location": "2nd floor", "hours": "24 hours", "cost": "Complimentary", "notes": "Cardio machines, free weights, and a Peloton bike." },
+    { "name": "Spa", "location": "3rd floor", "hours": "9:00 AM – 8:00 PM", "cost": "Paid; treatments from ₹7,200", "notes": "Massages, facials, sauna. Reservations recommended." },
+    { "name": "Wi-Fi", "location": "Property-wide", "hours": "24 hours", "cost": "Complimentary", "notes": "High-speed Wi-Fi in all rooms and public areas; premium tier available." },
+    { "name": "Parking", "location": "On-site garage", "hours": "24 hours", "cost": "Complimentary for guests", "notes": "Self-park and valet (₹1,600/night) options. EV charging available." },
+    { "name": "Airport shuttle", "location": "Lobby pickup", "hours": "5:00 AM – 11:00 PM", "cost": "Complimentary", "notes": "To/from San Diego International (SAN); runs every 30 minutes, reservation requested." },
+    { "name": "Business center", "location": "Lobby level", "hours": "24 hours", "cost": "Complimentary", "notes": "Computers, printing, and two bookable meeting rooms." },
+    { "name": "Laundry & dry cleaning", "location": "Call housekeeping", "hours": "Pickup 7:00 AM – 7:00 PM", "cost": "Paid per item", "notes": "Same-day service if submitted before 9:00 AM." },
+    { "name": "Room service", "location": "In-room dining", "hours": "24 hours", "cost": "Paid; menu prices + 18% service charge", "notes": "Limited overnight menu from 11:00 PM – 6:00 AM." },
+    { "name": "Concierge", "location": "Lobby", "hours": "7:00 AM – 11:00 PM", "cost": "Complimentary", "notes": "Restaurant reservations, tickets, tours, and local recommendations." }
+  ]
+}

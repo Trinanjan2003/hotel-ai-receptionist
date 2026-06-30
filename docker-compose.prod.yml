@@ -1,0 +1,79 @@
+# Production stack — extends the base compose with PostgreSQL, Prometheus, and
+# Grafana, and switches the reservation store to Postgres + enables metrics.
+#
+# Run BOTH files together (base + this overlay):
+#
+#     docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build
+#
+# All images are free and open-source (postgres, prom/prometheus, grafana/grafana
+# are OSS/community editions). Podman-compatible.
+#
+#   App ........ http://localhost:8000
+#   Prometheus . http://localhost:9090
+#   Grafana .... http://localhost:3000   (admin / admin on first login)
+
+services:
+  app:
+    environment:
+      # Switch reservations from the JSON file store to PostgreSQL.
+      RESERVATION_BACKEND: postgres
+      DATABASE_URL: postgresql+psycopg://hotel:hotel@postgres:5432/hotel
+      ENABLE_METRICS: "true"
+    depends_on:
+      ollama:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: abc-postgres
+    environment:
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel
+      POSTGRES_DB: hotel
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./deployment/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel -d hotel"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: abc-prometheus
+    volumes:
+      - ./deployment/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+    depends_on:
+      - app
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: abc-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deployment/grafana/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+volumes:
+  pg-data:
+  prom-data:
+  grafana-data:

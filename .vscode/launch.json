@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "// note": "Run/Debug configs. Pick one from the Run and Debug panel (Ctrl/Cmd+Shift+D).",
+  "configurations": [
+    {
+      "name": "1. Build knowledge base (ingest)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/ingest_kb.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "2. CLI — text mode",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.main",
+      "args": ["--text"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "3. CLI — voice mode (mic)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.main",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "4. Web API (FastAPI + mic UI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["api.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "5. Run tests (pytest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests", "-v"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}
