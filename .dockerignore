@@ -1,0 +1,20 @@
+.venv/
+.git/
+.gitignore
+.chroma/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+*.wav
+.pytest_cache/
+docs/
+tests/
+README.md
+.venv-verify/
+
+# Frontend: the image builds the SPA from source in a Node stage, so the local
+# node_modules and any pre-built output must not bloat the build context.
+frontend/node_modules/
+frontend/dist/
+api/static_app/

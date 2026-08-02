@@ -1,0 +1,22 @@
+{
+  "currency": "INR",
+  "notes": "Rates are per room per night, excluding 12.5% GST and a ₹280/night tourism fee. Rates vary by season and availability.",
+  "rates": [
+    { "room_type_id": "standard-queen",   "base_nightly": 11200, "weekend_nightly": 13200, "peak_nightly": 15600 },
+    { "room_type_id": "deluxe-king",       "base_nightly": 14400, "weekend_nightly": 16800, "peak_nightly": 20000 },
+    { "room_type_id": "double-queen",      "base_nightly": 16000, "weekend_nightly": 18800, "peak_nightly": 22400 },
+    { "room_type_id": "junior-suite",      "base_nightly": 23200, "weekend_nightly": 26400, "peak_nightly": 31200 },
+    { "room_type_id": "executive-suite",   "base_nightly": 36000, "weekend_nightly": 41600, "peak_nightly": 49600 },
+    { "room_type_id": "accessible-king",   "base_nightly": 14400, "weekend_nightly": 16800, "peak_nightly": 20000 }
+  ],
+  "seasons": {
+    "peak": "June 15 – September 5 and December 20 – January 2",
+    "weekend": "Friday and Saturday nights year-round",
+    "base": "All other dates"
+  },
+  "discounts": [
+    { "name": "Member rate", "description": "10% off base rate for ABC Rewards members." },
+    { "name": "Stay 3+ nights", "description": "15% off when booking 3 or more consecutive nights." },
+    { "name": "Advance purchase", "description": "20% off non-refundable bookings made 30+ days ahead." }
+  ]
+}

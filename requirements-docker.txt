@@ -1,0 +1,32 @@
+# Container dependencies. Audio is captured in the browser, so the native mic
+# libraries (sounddevice/soundfile) are intentionally omitted here.
+# CPU-only torch is installed separately in the Dockerfile to avoid pulling CUDA.
+
+# --- Core ---
+pydantic>=2.7.0
+email-validator>=2.1.0          # validates reservation EmailStr fields
+pydantic-settings>=2.3.0
+python-dotenv>=1.0.1
+httpx>=0.27.0
+
+# --- RAG / vector store ---
+chromadb>=0.5.0
+
+# --- Local STT + embeddings (free, offline) ---
+faster-whisper>=1.0.0
+sentence-transformers>=3.0.0
+
+# --- Local TTS (Linux: uses espeak-ng, installed via apt in the Dockerfile) ---
+pyttsx3>=2.90
+
+# --- Web API + browser mic UI ---
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# --- Production extras (PostgreSQL store + Prometheus metrics) ---
+# Small, dependency-light; included so the same image serves the prod overlay.
+# Only activated when RESERVATION_BACKEND=postgres / ENABLE_METRICS=true.
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.1.0
+prometheus-fastapi-instrumentator>=7.0.0

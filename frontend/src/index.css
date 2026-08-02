@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme — clean, Linear/Vercel-light inspired */
+    --background: 220 33% 98%;
+    --foreground: 224 24% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 24% 12%;
+
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 18% 95%;
+    --secondary-foreground: 224 20% 22%;
+
+    --muted: 220 16% 95%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 189 94% 43%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 16% 90%;
+    --input: 220 16% 90%;
+    --ring: 243 75% 59%;
+
+    --radius: 0.85rem;
+
+    /* Glassmorphism surfaces */
+    --glass: 0 0% 100% / 0.7;
+    --glass-border: 220 20% 100% / 0.6;
+  }
+
+  .dark {
+    /* Dark theme — deep, slightly blue-black; CrowdStrike/Datadog inspired */
+    --background: 240 24% 5%;
+    --foreground: 220 20% 92%;
+
+    --card: 240 18% 9%;
+    --card-foreground: 220 20% 92%;
+
+    --primary: 243 90% 68%;
+    --primary-foreground: 240 24% 5%;
+
+    --secondary: 240 14% 14%;
+    --secondary-foreground: 220 18% 88%;
+
+    --muted: 240 12% 14%;
+    --muted-foreground: 220 12% 60%;
+
+    --accent: 189 94% 55%;
+    --accent-foreground: 240 24% 5%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 64% 52%;
+    --success-foreground: 240 24% 5%;
+
+    --warning: 38 95% 60%;
+    --warning-foreground: 240 24% 5%;
+
+    --border: 240 12% 18%;
+    --input: 240 12% 18%;
+    --ring: 243 90% 68%;
+
+    --glass: 240 18% 11% / 0.6;
+    --glass-border: 240 30% 60% / 0.12;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: "opsz" 32;
+  }
+
+  /* Ambient gradient backdrop, theme-aware */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, hsl(var(--primary) / 0.16), transparent 60%),
+      radial-gradient(50rem 36rem at 5% 5%, hsl(var(--accent) / 0.12), transparent 55%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+    background-clip: padding-box;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Frosted-glass surface used by cards, sidebar, topbar */
+  .glass {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-strong {
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  /* Subtle gradient text for headings / brand */
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--foreground)),
+      hsl(var(--primary)) 60%,
+      hsl(var(--accent))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline grid texture for hero panels */
+  .grid-texture {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+}
+
+@layer utilities {
+  .animate-shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--muted-foreground) / 0.08),
+      transparent
+    );
+    background-size: 200% 100%;
+  }
+}

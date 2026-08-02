@@ -1,0 +1,65 @@
+{
+  "_comment": "Sample reservations used for lookup/demo. In production this is a PostgreSQL table (see docs/DESIGN.md).",
+  "reservations": [
+    {
+      "confirmation_number": "ABC-2026-000123",
+      "guest_name": "Jordan Rivera",
+      "email": "jordan.rivera@example.com",
+      "phone": "+91-98200-55188",
+      "room_type_id": "deluxe-king",
+      "check_in": "2026-07-02",
+      "check_out": "2026-07-05",
+      "nights": 3,
+      "guests": 2,
+      "rate_nightly": 14400.0,
+      "rate_plan": "Flexible",
+      "status": "confirmed",
+      "special_requests": "High floor, harbour view"
+    },
+    {
+      "confirmation_number": "ABC-2026-000124",
+      "guest_name": "Mei Tanaka",
+      "email": "mei.tanaka@example.com",
+      "phone": "+91-99300-55143",
+      "room_type_id": "junior-suite",
+      "check_in": "2026-06-28",
+      "check_out": "2026-06-30",
+      "nights": 2,
+      "guests": 3,
+      "rate_nightly": 18560.0,
+      "rate_plan": "Non-refundable",
+      "status": "confirmed",
+      "special_requests": "Late check-out requested"
+    },
+    {
+      "confirmation_number": "ABC-2026-000125",
+      "guest_name": "Carlos Mendez",
+      "email": "carlos.mendez@example.com",
+      "phone": "+91-98800-55177",
+      "room_type_id": "double-queen",
+      "check_in": "2026-08-10",
+      "check_out": "2026-08-14",
+      "nights": 4,
+      "guests": 4,
+      "rate_nightly": 16000.0,
+      "rate_plan": "Flexible",
+      "status": "confirmed",
+      "special_requests": "Crib for infant"
+    },
+    {
+      "confirmation_number": "ABC-RES-000126",
+      "guest_name": "ass",
+      "email": "asdada@gmail.com",
+      "phone": "aadsfasd",
+      "room_type_id": "standard-queen",
+      "check_in": "2026-06-29",
+      "check_out": "2026-07-01",
+      "nights": 2,
+      "guests": 1,
+      "rate_nightly": 11200.0,
+      "rate_plan": "Flexible",
+      "status": "confirmed",
+      "special_requests": null
+    }
+  ]
+}

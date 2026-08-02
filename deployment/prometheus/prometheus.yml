@@ -1,0 +1,17 @@
+# Prometheus scrape config for the production stack.
+# The app exposes /metrics via prometheus-fastapi-instrumentator (enabled when
+# ENABLE_METRICS=true). Prometheus scrapes it; Grafana visualizes it.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "abc-receptionist"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8000"]
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

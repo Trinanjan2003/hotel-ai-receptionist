@@ -1,0 +1,20 @@
+{
+  "attractions": [
+    { "name": "USS Midway Museum", "distance": "0.5 mi", "travel": "10-min walk", "notes": "Aircraft carrier museum on the waterfront." },
+    { "name": "Seaport Village", "distance": "0.7 mi", "travel": "12-min walk", "notes": "Waterfront shopping and dining." },
+    { "name": "Balboa Park", "distance": "2.5 mi", "travel": "10-min drive", "notes": "Gardens, museums, and the San Diego Zoo." },
+    { "name": "Gaslamp Quarter", "distance": "0.6 mi", "travel": "10-min walk", "notes": "Historic nightlife and restaurant district." },
+    { "name": "San Diego Zoo", "distance": "3.0 mi", "travel": "12-min drive", "notes": "World-famous zoo in Balboa Park." }
+  ],
+  "transportation": [
+    { "mode": "Airport", "detail": "San Diego International (SAN) is 3 miles away (~10 min). Complimentary hotel shuttle runs 5 AM–11 PM." },
+    { "mode": "Trolley", "detail": "The MTS Blue/Green/Orange lines stop two blocks away at Santa Fe Depot." },
+    { "mode": "Rideshare", "detail": "Uber and Lyft pickup is at the main lobby entrance on Harbour Avenue." },
+    { "mode": "Car rental", "detail": "Hertz and Enterprise desks are a 5-minute drive; concierge can arrange delivery." }
+  ],
+  "nearby_dining": [
+    { "name": "The Fish Market", "cuisine": "Seafood", "distance": "0.4 mi" },
+    { "name": "Cafe 21", "cuisine": "Brunch", "distance": "0.6 mi" },
+    { "name": "Lou & Mickey's", "cuisine": "Steak & seafood", "distance": "0.5 mi" }
+  ]
+}

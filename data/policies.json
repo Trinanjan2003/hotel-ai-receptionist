@@ -1,0 +1,19 @@
+{
+  "policies": [
+    { "topic": "Check-in", "detail": "Check-in begins at 3:00 PM. Guests must be 18+ with a valid government ID and the credit card used for booking." },
+    { "topic": "Check-out", "detail": "Check-out is by 11:00 AM. Late check-out until 2:00 PM is complimentary for ABC Rewards members, otherwise 50% of the nightly rate." },
+    { "topic": "Early check-in", "detail": "Early check-in from 12:00 PM may be arranged for a ₹2,000 fee, subject to availability." },
+    { "topic": "Cancellation", "detail": "Flexible-rate bookings can be cancelled free of charge up to 48 hours before arrival. Cancellations within 48 hours are charged one night's stay. Non-refundable rates cannot be cancelled or refunded." },
+    { "topic": "Refund", "detail": "Eligible refunds are processed to the original payment method within 7–10 business days." },
+    { "topic": "Deposit", "detail": "A one-night deposit is charged at booking for flexible rates; the full amount is charged for non-refundable rates." },
+    { "topic": "Pets", "detail": "Pet-friendly: up to two dogs (max 23 kg each) for a ₹4,000/night cleaning fee. Service animals stay free and are exempt from restrictions." },
+    { "topic": "Smoking", "detail": "All rooms and indoor areas are non-smoking. A ₹20,000 cleaning fee applies to violations. Designated outdoor smoking areas are available." },
+    { "topic": "Children", "detail": "Children under 12 stay free when using existing bedding. Cribs are complimentary; rollaway beds are ₹2,000/night where occupancy allows." },
+    { "topic": "Extra guests", "detail": "Rates cover the stated occupancy. Each extra adult is ₹2,400/night, subject to room maximum occupancy." },
+    { "topic": "Parking", "detail": "Self-parking is complimentary for guests. Valet parking is ₹1,600/night. EV charging stations are available on a first-come basis." },
+    { "topic": "Damage", "detail": "Guests are responsible for damage to the room or property beyond normal wear and tear." },
+    { "topic": "Quiet hours", "detail": "Quiet hours are 10:00 PM – 7:00 AM out of respect for other guests." },
+    { "topic": "Payment", "detail": "We accept Visa, Mastercard, American Express, Discover, and contactless mobile payments. Cash is accepted at check-out with a card on file for incidentals." },
+    { "topic": "Incidentals hold", "detail": "A ₹6,000/night incidentals hold is placed on your card at check-in and released at check-out." }
+  ]
+}

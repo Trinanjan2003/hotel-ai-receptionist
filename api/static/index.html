@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC Hotel — AI Receptionist</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --accent:#38bdf8; --me:#334155; --bot:#0e7490; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+           background:var(--bg); color:#e2e8f0; display:flex; justify-content:center; }
+    .app { width:min(680px,100%); padding:24px; min-height:100vh; display:flex; flex-direction:column; }
+    h1 { font-size:1.4rem; margin:0 0 4px; }
+    .sub { color:#94a3b8; font-size:.85rem; margin-bottom:16px; }
+    #log { flex:1; overflow-y:auto; background:var(--card); border-radius:12px; padding:16px;
+           display:flex; flex-direction:column; gap:10px; }
+    .msg { max-width:80%; padding:10px 14px; border-radius:14px; line-height:1.4; white-space:pre-wrap; }
+    .me  { align-self:flex-end; background:var(--me); }
+    .bot { align-self:flex-start; background:var(--bot); }
+    .meta { font-size:.7rem; color:#cbd5e1; opacity:.7; margin-top:4px; }
+    .controls { display:flex; gap:8px; margin-top:14px; }
+    input[type=text] { flex:1; padding:12px; border-radius:10px; border:1px solid #334155;
+                       background:#0b1220; color:#e2e8f0; font-size:1rem; }
+    button { padding:12px 16px; border:none; border-radius:10px; background:var(--accent);
+             color:#04293a; font-weight:600; cursor:pointer; font-size:1rem; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    #rec.recording { background:#ef4444; color:#fff; }
+    .hint { font-size:.75rem; color:#64748b; margin-top:8px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>🏨 ABC Hotel — Virtual Receptionist</h1>
+    <div class="sub">Type a message, or hold the mic button to speak. Free & local.</div>
+    <div id="log"></div>
+    <div class="controls">
+      <input id="text" type="text" placeholder="Ask about rooms, breakfast, parking…"
+             autocomplete="off" />
+      <button id="send">Send</button>
+      <button id="rec" title="Push to talk">🎙️</button>
+    </div>
+    <div class="hint">Voice uses your microphone; the reply plays back automatically.</div>
+  </div>
+
+<script>
+const log = document.getElementById('log');
+const textIn = document.getElementById('text');
+const sendBtn = document.getElementById('send');
+const recBtn = document.getElementById('rec');
+let sessionId = null;
+
+function add(role, text, meta) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'me' ? 'me' : 'bot');
+  div.textContent = text;
+  if (meta) {
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    div.appendChild(m);
+  }
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function sendText() {
+  const text = textIn.value.trim();
+  if (!text) return;
+  add('me', text);
+  textIn.value = '';
+  sendBtn.disabled = true;
+  try {
+    const r = await fetch('/v1/chat', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ text, session_id: sessionId })
+    });
+    const data = await r.json();
+    sessionId = data.session_id;
+    add('bot', data.reply,
+        `intent=${data.intent} · domain=${data.domain}${data.escalated ? ' · ↗ escalated' : ''}`);
+  } catch (e) {
+    add('bot', '⚠️ Could not reach the server.');
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+sendBtn.onclick = sendText;
+textIn.addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
+
+// --- Push-to-talk voice ---
+let mediaRecorder, chunks = [];
+
+async function startRec() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  mediaRecorder = new MediaRecorder(stream);
+  chunks = [];
+  mediaRecorder.ondataavailable = e => chunks.push(e.data);
+  mediaRecorder.onstop = sendVoice;
+  mediaRecorder.start();
+  recBtn.classList.add('recording');
+}
+
+function stopRec() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  recBtn.classList.remove('recording');
+}
+
+async function sendVoice() {
+  const blob = new Blob(chunks, { type: 'audio/webm' });
+  const fd = new FormData();
+  fd.append('audio', blob, 'speech.webm');
+  if (sessionId) fd.append('session_id', sessionId);
+  add('me', '🎙️ (voice message)');
+  try {
+    const r = await fetch('/v1/voice', { method: 'POST', body: fd });
+    if (!r.ok) { add('bot', '⚠️ Could not understand that — please try again.'); return; }
+    const data = await r.json();
+    sessionId = data.session_id;
+    // replace placeholder with the transcript
+    log.lastChild.firstChild ? null : null;
+    add('me', data.transcript);
+    add('bot', data.reply,
+        `intent=${data.intent} · domain=${data.domain}${data.escalated ? ' · ↗ escalated' : ''}`);
+    if (data.audio_b64) {
+      const audio = new Audio('data:audio/wav;base64,' + data.audio_b64);
+      audio.play();
+    }
+  } catch (e) {
+    add('bot', '⚠️ Voice request failed.');
+  }
+}
+
+// Hold to talk (mouse + touch)
+recBtn.addEventListener('mousedown', startRec);
+recBtn.addEventListener('mouseup', stopRec);
+recBtn.addEventListener('mouseleave', stopRec);
+recBtn.addEventListener('touchstart', e => { e.preventDefault(); startRec(); });
+recBtn.addEventListener('touchend', e => { e.preventDefault(); stopRec(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "ABC Hotel",
+  "tagline": "Comfort in the heart of the city",
+  "address": {
+    "street": "742 Harbour Avenue",
+    "city": "San Diego",
+    "state": "CA",
+    "postal_code": "92101",
+    "country": "USA"
+  },
+  "contact": {
+    "phone": "+1-619-555-0142",
+    "reservations_phone": "+1-619-555-0100",
+    "email": "frontdesk@abchotel.example",
+    "reservations_email": "reservations@abchotel.example",
+    "website": "https://www.abchotel.example"
+  },
+  "front_desk_hours": "24 hours, 7 days a week",
+  "check_in_time": "3:00 PM",
+  "check_out_time": "11:00 AM",
+  "early_check_in": "Subject to availability; may be arranged from 12:00 PM for a fee of ₹2,000.",
+  "late_check_out": "Subject to availability; until 2:00 PM complimentary for members, otherwise 50% of nightly rate.",
+  "total_rooms": 180,
+  "floors": 12,
+  "year_renovated": 2023,
+  "languages_spoken": ["English", "Spanish", "French"],
+  "facilities": [
+    "Outdoor heated swimming pool",
+    "24-hour fitness center",
+    "Full-service spa",
+    "On-site restaurant and bar",
+    "Business center with meeting rooms",
+    "Complimentary high-speed Wi-Fi",
+    "Complimentary on-site parking",
+    "Airport shuttle service",
+    "24-hour room service",
+    "Same-day laundry and dry cleaning",
+    "Concierge desk",
+    "Electric vehicle charging stations"
+  ],
+  "services": [
+    "Concierge and local booking assistance",
+    "Luggage storage",
+    "Wake-up calls",
+    "Currency exchange",
+    "Daily housekeeping",
+    "Express check-in and check-out"
+  ]
+}
