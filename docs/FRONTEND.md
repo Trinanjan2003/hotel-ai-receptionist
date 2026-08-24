@@ -1,4 +1,4 @@
-# Frontend — Tech Stack & Rationale
+  # Frontend — Tech Stack & Rationale
 
 The web console (`frontend/`) is the enterprise dashboard for the AI Voice
 Receptionist. This document explains **what** each technology is, **why** it was

@@ -1,1 +1,2 @@
-"""ABC Hotel AI Voice Receptionist — application package."""
+# This file makes the 'app' directory a Python package
+

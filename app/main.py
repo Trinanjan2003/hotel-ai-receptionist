@@ -27,7 +27,7 @@ def run_text_mode(bot: Receptionist) -> None:
         try:
             user = input("You: ").strip()
         except (EOFError, KeyboardInterrupt):
-            print("\nGoodbye!")
+            print("\nGood,bye!")
             return
         if not user:
             continue
@@ -115,3 +115,32 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+# from fastapi import FastAPI, HTTPException
+# from langchain_ollama import OllamaLLM
+# from langchain_core.prompts import PromptTemplate
+# from app.config import get_settings
+
+# app = FastAPI()
+
+# # Load the Ollama model
+# model = OllamaLLM(model="qwen3:8b")
+
+# # Define a prompt
+# prompt = PromptTemplate(
+#     input_variables=["query"],
+#     template="You are a helpful hotel receptionist. {query}"
+# )
+
+# @app.post("/chat")
+# async def chat(query: str):
+#     if not query:
+#         raise HTTPException(status_code=400, detail="Query cannot be empty")
+
+#     response = model.invoke(prompt.format(query=query))
+#     return {"response": response}
+
+# if __name__ == "__main__":
+#     import uvicorn
+#     uvicorn.run(app, host="0.0.0.0", port=8000)
+

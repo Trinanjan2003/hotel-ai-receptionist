@@ -94,6 +94,34 @@ _SMALL_TALK = re.compile(
     re.IGNORECASE,
 )
 
+def is_reservation_confirmation(text: str) -> bool:
+    """Return True when the guest is confirming a pending reservation."""
+
+    t = text.strip().lower()
+
+    confirmation_patterns = (
+        r"^yes$",
+        r"^yes[,.]?$",
+        r"^yes book$",
+        r"^yes,? book$",
+        r"^book it$",
+        r"^go ahead$",
+        r"^confirm$",
+        r"^confirmed$",
+        r"^that's correct$",
+        r"^that is correct$",
+        r"^correct$",
+        r"^proceed$",
+        r"^please proceed$",
+        r"^yes please$",
+        r"^yes book and send email$",
+        r"^yes,? book and send email$",
+        r"^confirm the reservation$",
+        r"^confirm the booking$",
+        r"^yes,? confirm.*$",
+    )
+
+    return any(re.fullmatch(pattern, t) for pattern in confirmation_patterns)
 
 def classify(text: str) -> IntentResult:
     """Deterministic classifier. Cheap, explainable, good enough for the MVP."""

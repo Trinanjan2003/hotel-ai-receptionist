@@ -6,7 +6,7 @@ suite work on machines without PortAudio installed.
 from __future__ import annotations
 
 import io
-import threading
+import time
 
 from app.config import get_settings
 from app.logging_config import get_logger
@@ -31,44 +31,66 @@ def _require_sounddevice():
 
 
 def record_until_enter() -> bytes:
-    """Record mono 16-bit PCM from the default mic until the user presses Enter.
-
-    Returns raw PCM bytes at settings.sample_rate.
+    """
+    Record mono 16-bit PCM until the user presses Enter.
+    Windows-friendly implementation.
     """
     sd, np = _require_sounddevice()
+
     sample_rate = get_settings().sample_rate
 
-    frames: list = []
-    stop = threading.Event()
+    frames = []
 
-    def callback(indata, _frames, _time, status):  # noqa: ANN001
+    def callback(indata, frames_count, time_info, status):
         if status:
-            log.debug("mic status: %s", status)
+            log.debug("Mic status: %s", status)
         frames.append(indata.copy())
 
-    print("🎙️  Recording… press Enter to stop.")
-    with sd.InputStream(
-        samplerate=sample_rate, channels=1, dtype="int16", callback=callback
-    ):
-        input()  # blocks until Enter
-        stop.set()
+    print("🎙️ Recording... Press Enter to stop.")
+
+    stream = sd.InputStream(
+        samplerate=sample_rate,
+        channels=1,
+        dtype="int16",
+        callback=callback,
+    )
+
+    stream.start()
+
+    # Give Windows time to initialize the microphone
+    time.sleep(0.3)
+
+    input()
+
+    stream.stop()
+    stream.close()
 
     if not frames:
         return b""
+
     audio = np.concatenate(frames, axis=0)
+
+    log.info(
+        "Captured %.2f seconds of audio",
+        len(audio) / sample_rate,
+    )
+
     return audio.tobytes()
 
 
 def play_wav_bytes(wav_bytes: bytes) -> None:
-    """Play WAV audio through the default speaker (blocking)."""
+    """Play WAV audio through the default speaker."""
     if not wav_bytes:
         return
+
     sd, np = _require_sounddevice()
+
     try:
         import soundfile as sf  # noqa: PLC0415
     except Exception as exc:  # noqa: BLE001
         raise AudioUnavailable("Playback needs `soundfile`.") from exc
 
     data, sample_rate = sf.read(io.BytesIO(wav_bytes), dtype="float32")
+
     sd.play(data, sample_rate)
     sd.wait()

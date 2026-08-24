@@ -33,38 +33,103 @@ class OllamaLLM:
         self._model = s.ollama_model
         self._host = s.ollama_host or "http://localhost:11434"
 
-    def chat(self, messages: list[dict[str, str]], *, max_tokens: int, temperature: float) -> str:
+    # def chat(self, messages: list[dict[str, str]], *, max_tokens: int, temperature: float) -> str:
+    #     import httpx  # noqa: PLC0415 (lazy)
+
+    #     try:
+    #         resp = httpx.post(
+    #             f"{self._host}/api/chat",
+    #             json={
+    #                 "model": self._model,
+    #                 "messages": messages,
+    #                 "stream": False,
+    #                 "options": {"temperature": temperature, "num_predict": max_tokens},
+    #             },
+    #             timeout=120.0,
+    #         )
+    #         resp.raise_for_status()
+    #         return (resp.json().get("message", {}).get("content") or "").strip()
+    #     except Exception:  # noqa: BLE001
+    #         log.exception("Ollama chat failed (is `ollama serve` running and the model pulled?)")
+    #         return (
+    #             "I'm sorry, I'm having trouble right now. Let me connect you with a "
+    #             "member of our team."
+    #         )
+
+    def chat(
+    self,
+    messages: list[dict[str, str]],
+    *,
+    max_tokens: int,
+    temperature: float,
+) -> str:
         import httpx  # noqa: PLC0415 (lazy)
 
         try:
+            payload = {
+                "model": self._model,
+                "messages": messages,
+                "stream": False,
+                "think": False,
+                "options": {
+                    "temperature": temperature,
+                    "num_predict": max_tokens,
+                },
+            }
+
             resp = httpx.post(
                 f"{self._host}/api/chat",
-                json={
-                    "model": self._model,
-                    "messages": messages,
-                    "stream": False,
-                    "options": {"temperature": temperature, "num_predict": max_tokens},
-                },
-                timeout=120.0,
+                json=payload,
+                timeout=180.0,
             )
             resp.raise_for_status()
-            return (resp.json().get("message", {}).get("content") or "").strip()
-        except Exception:  # noqa: BLE001
-            log.exception("Ollama chat failed (is `ollama serve` running and the model pulled?)")
+
+            data = resp.json()
+            message = data.get("message", {}) or {}
+            reply = (message.get("content") or "").strip()
+
+            if not reply:
+                log.warning("Ollama returned empty content: %s", data)
+                reply = (
+                    "I'm sorry, I couldn't generate a response. "
+                    "Could you please repeat that?"
+                )
+
+            return reply
+
+        except Exception:
+            log.exception(
+                "Ollama chat failed (is `ollama serve` running and the model pulled?)"
+            )
             return (
-                "I'm sorry, I'm having trouble right now. Let me connect you with a "
-                "member of our team."
+                "I'm sorry, I'm having trouble right now. "
+                "Let me connect you with a member of our team."
             )
 
     def complete(self, messages, *, tools=None, max_tokens, temperature) -> LLMTurn:
         import httpx  # noqa: PLC0415
 
-        payload: dict = {
-            "model": self._model,
-            "messages": messages,
-            "stream": False,
-            "options": {"temperature": temperature, "num_predict": max_tokens},
-        }
+        # payload: dict = {
+        #     "model": self._model,
+        #     "messages": messages,
+        #     "stream": False,
+        #     "options": {"temperature": temperature, "num_predict": max_tokens},
+        # }
+
+        payload = {
+                    "model": self._model,
+                    "messages": messages,
+                    "stream": False,
+
+                    # Disable thinking mode here too
+                    "think": False,
+
+                    "options": {
+                        "temperature": temperature,
+                        "num_predict": max_tokens,
+                    },
+                }
+
         if tools:
             payload["tools"] = tools
         try:
@@ -143,7 +208,11 @@ class Pyttsx3TTS:
             engine = pyttsx3.init()
             tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
             tmp.close()
-            engine.save_to_file(text, tmp.name)
+            # engine.save_to_file(text, tmp.name)
+            if not text or not text.strip():
+                    return b""
+
+            engine.save_to_file(text.strip(), tmp.name)
             engine.runAndWait()
             with open(tmp.name, "rb") as f:
                 data = f.read()

@@ -14,6 +14,7 @@ from app.logging_config import get_logger
 from app.reservations.factory import get_service
 from app.reservations.models import ReservationCreate, ReservationUpdate
 from app.reservations.service import NotFoundError, ReservationError
+from app.services.email import send_reservation_confirmation
 
 log = get_logger(__name__)
 
@@ -135,7 +136,26 @@ def dispatch(name: str, arguments: dict) -> str:
 
         if name == "create_reservation":
             res = svc.create(ReservationCreate(**arguments))
-            return _ok(res.model_dump())
+
+            try:
+                send_reservation_confirmation(res)
+
+                result = res.model_dump()
+                result["email_sent"] = True
+
+                return _ok(result)
+
+            except Exception as exc:
+                log.exception(
+                    "Reservation %s was created but confirmation email failed",
+                    res.confirmation_number,
+                )
+
+                result = res.model_dump()
+                result["email_sent"] = False
+                result["email_error"] = str(exc)
+
+                return _ok(result)
 
         if name == "lookup_reservation":
             res = svc.get(arguments["confirmation_number"])

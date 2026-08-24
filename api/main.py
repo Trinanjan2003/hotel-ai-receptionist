@@ -106,6 +106,33 @@ def chat(req: ChatRequest) -> ChatResponse:
         escalation_reason=result.escalation_reason.value,
     )
 
+@app.post("/v1/transcribe")
+async def transcribe(
+    audio: UploadFile = File(...),
+) -> dict:
+    """Accept audio and return the transcript immediately."""
+
+    from app.services.stt import transcribe_wav_bytes
+
+    raw = await audio.read()
+
+    if not raw:
+        raise HTTPException(
+            422,
+            "No audio was received. Please record and try again.",
+        )
+
+    transcript = transcribe_wav_bytes(raw)
+
+    if not transcript:
+        raise HTTPException(
+            422,
+            "I couldn't make out any speech in that recording.",
+        )
+
+    return {
+        "transcript": transcript,
+    }
 
 @app.post("/v1/voice")
 async def voice(

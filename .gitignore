@@ -1,14 +1,44 @@
+# Virtual environments
+venv/
 .venv/
+.venv-verify/
+
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Environment secrets
 .env
+.env.*
+
+# Local databases / vector stores
 .chroma/
+
+# Audio files
 *.wav
+*.mp3
+*.webm
+*.ogg
+
+# Test/cache
 .pytest_cache/
-.venv-verify/
 
 # Frontend
 frontend/node_modules/
 frontend/dist/
+
 # Compiled SPA — rebuild with `npm run build`
 api/static_app/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Temporary test scripts (optional)
+test_email.py
+test_smtp.py

@@ -35,7 +35,8 @@ class TurnResult:
 class Receptionist:
     def __init__(self, rag: "RagEngine | None" = None, max_history_turns: int = 8) -> None:
         self.memory = ConversationMemory(max_turns=max_history_turns)
-        self._rag = rag  # injected so tests can stub retrieval
+        self._rag = rag
+        self._pending_reservation = False
 
     def _ensure_rag(self) -> "RagEngine":
         if self._rag is None:
@@ -54,32 +55,72 @@ class Receptionist:
             self.memory.add_user(user_text)
             self.memory.add_assistant(reply)
             log.info("Escalating: %s", esc.reason.value)
-            return TurnResult(reply, intent.Domain.HOTEL, intent.Intent.UNKNOWN,
-                              True, esc.reason)
+            return TurnResult(
+                reply,
+                intent.Domain.HOTEL,
+                intent.Intent.UNKNOWN,
+                True,
+                esc.reason,
+            )
 
         # 2) Intent + domain.
         cls = intent.classify(user_text)
 
-        # 3) Out-of-scope -> canned refusal, no LLM call.
+        # 3) If we are waiting for confirmation of a reservation,
+        #    treat short confirmation messages as reservation turns.
+        if self._pending_reservation and intent.is_reservation_confirmation(user_text):
+            cls = intent.IntentResult(
+                intent.Domain.HOTEL,
+                intent.Intent.RESERVATION,
+            )
+
+        # 4) Out-of-scope -> canned refusal, no LLM call.
         if cls.domain is intent.Domain.OUT_OF_SCOPE:
             reply = out_of_scope_reply()
             self.memory.add_user(user_text)
             self.memory.add_assistant(reply)
-            return TurnResult(reply, cls.domain, cls.intent, False,
-                              escalation.EscalationReason.NONE)
+            return TurnResult(
+                reply,
+                cls.domain,
+                cls.intent,
+                False,
+                escalation.EscalationReason.NONE,
+            )
 
-        # 4) Build RAG context for hotel turns; skip retrieval for pure general knowledge.
+        # 5) Build RAG context for hotel turns.
         context = ""
         if cls.domain is intent.Domain.HOTEL:
             context, _chunks = self._ensure_rag().build_context(user_text)
 
-        # 5) Generate. Reservation/room intents may need to act via tool-calls;
-        #    everything else uses the plain grounded path.
+        # 6) Reservation/room intents use the tool-enabled LLM.
         if cls.intent in _TOOL_INTENTS:
-            reply = generate_reply_with_tools(user_text, self.memory, context=context)
+            reply = generate_reply_with_tools(
+                user_text,
+                self.memory,
+                context=context,
+            )
         else:
-            reply = generate_reply(user_text, self.memory, context=context)
+            reply = generate_reply(
+                user_text,
+                self.memory,
+                context=context,
+            )
+
+        # 7) Remember whether this turn is part of a reservation flow.
+        if cls.intent is intent.Intent.RESERVATION:
+            self._pending_reservation = True
+
+        # Once the reservation has actually been completed, we can clear this.
+        if "confirmed" in reply.lower() and cls.intent is intent.Intent.RESERVATION:
+            self._pending_reservation = False
+
         self.memory.add_user(user_text)
         self.memory.add_assistant(reply)
-        return TurnResult(reply, cls.domain, cls.intent, False,
-                          escalation.EscalationReason.NONE)
+
+        return TurnResult(
+            reply,
+            cls.domain,
+            cls.intent,
+            False,
+            escalation.EscalationReason.NONE,
+        )

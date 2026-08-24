@@ -53,6 +53,13 @@ class Settings(BaseSettings):
     openai_tts_voice: str = Field(default="alloy", alias="OPENAI_TTS_VOICE")
     openai_embed_model: str = Field(default="text-embedding-3-small", alias="OPENAI_EMBED_MODEL")
 
+    # --- Email (SMTP) ---
+    smtp_host: str = Field(default="smtp.gmail.com", alias="SMTP_HOST")
+    smtp_port: int = Field(default=587, alias="SMTP_PORT")
+    smtp_username: str = Field(default="", alias="SMTP_USERNAME")
+    smtp_password: str = Field(default="", alias="SMTP_PASSWORD")
+    email_from: str = Field(default="", alias="EMAIL_FROM")
+
     # --- Storage ---
     chroma_dir: str = Field(default="./.chroma", alias="CHROMA_DIR")
 
