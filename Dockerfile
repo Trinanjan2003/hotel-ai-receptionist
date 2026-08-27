@@ -55,7 +55,7 @@ ENV LLM_BACKEND=local \
     TTS_BACKEND=local \
     EMBED_BACKEND=local \
     OLLAMA_HOST=http://ollama:11434 \
-    OLLAMA_MODEL=llama3.2:3b \
+    OLLAMA_MODEL=qwen3:8b \
     CHROMA_DIR=/data/chroma \
     PYTHONUNBUFFERED=1
 

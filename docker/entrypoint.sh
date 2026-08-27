@@ -7,7 +7,7 @@
 set -euo pipefail
 
 OLLAMA_HOST="${OLLAMA_HOST:-http://ollama:11434}"
-OLLAMA_MODEL="${OLLAMA_MODEL:-llama3.2:3b}"
+OLLAMA_MODEL="${OLLAMA_MODEL:-qwen3:8b}"
 CHROMA_DIR="${CHROMA_DIR:-/data/chroma}"
 
 echo "[entrypoint] Waiting for Ollama at ${OLLAMA_HOST} ..."

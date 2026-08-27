@@ -1,31 +1,44 @@
-# ABC Hotel AI Voice Receptionist — full local stack, one command:
+# ABC Hotel AI Voice Receptionist — VPS Docker deployment
 #
-#     docker compose up --build
+# Start:
+#   docker compose up --build -d
 #
-# Then open http://localhost:8000
+# Application:
+#   http://YOUR_VPS_IP:8000
 #
-# Everything here is free and open-source. Works with Docker Engine, Docker
-# Desktop's free tier, or Podman (`podman compose up`). The first run downloads
-# the LLM + speech/embedding models into named volumes, so later runs are fast
-# and fully offline.
+# Local services:
+#   - Ollama + qwen3:8b
+#   - Whisper base
+#   - Local TTS
+#   - MiniLM embeddings
+#   - ChromaDB
+#   - JSON reservation storage
+#   - Gmail SMTP
 
 services:
+
   ollama:
-    image: ollama/ollama:latest        # official, free, open-source LLM runtime
+    image: ollama/ollama:latest
     container_name: abc-ollama
+
     ports:
-      - "11434:11434"                  # optional: expose for host debugging
+      - "11434:11434"
+
     volumes:
-      - ollama-models:/root/.ollama    # cache pulled models across restarts
+      - ollama-models:/root/.ollama
+
     restart: unless-stopped
+
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 20s
-    # GPU note: on a machine with NVIDIA + the container toolkit, uncomment to
-    # accelerate local inference (still free). CPU works fine without this.
+
+    # OPTIONAL NVIDIA GPU SUPPORT
+    # Uncomment only if NVIDIA Container Toolkit is installed.
+    #
     # deploy:
     #   resources:
     #     reservations:
@@ -34,29 +47,78 @@ services:
     #           count: all
     #           capabilities: [gpu]
 
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
+
     container_name: abc-receptionist
+
     depends_on:
       ollama:
         condition: service_healthy
+
     ports:
       - "8000:8000"
+
     environment:
+
+      # Backend selection
+      LLM_BACKEND: local
+      STT_BACKEND: local
+      TTS_BACKEND: local
+      EMBED_BACKEND: local
+
+      # Ollama
       OLLAMA_HOST: http://ollama:11434
-      # Small + fast default. For more reliable booking/tool-calling, swap to a
-      # bigger model (entrypoint pulls it automatically): qwen2.5:7b or llama3.1:8b.
-      OLLAMA_MODEL: llama3.2:3b
-      CHROMA_DIR: /data/chroma
+      OLLAMA_MODEL: qwen3:8b
+
+      # Speech-to-Text
+      WHISPER_MODEL: base
+
+      # Embeddings
+      LOCAL_EMBED_MODEL: all-MiniLM-L6-v2
+
+      # Behaviour
+      MAX_HISTORY_TURNS: 8
+      LLM_MAX_TOKENS: 220
       HOTEL_NAME: ABC Hotel
+
+      # ChromaDB
+      CHROMA_DIR: /data/chroma
+
+      # Reservation storage
+      RESERVATION_BACKEND: json
+
+      # Metrics
+      ENABLE_METRICS: "false"
+
+      # Gmail SMTP
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: 587
+      SMTP_USERNAME: trinanjan.baul@cbnits.com
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: trinanjan.baul@cbnits.com
+      SMTP_USE_TLS: "true"
+
     volumes:
-      - kb-store:/data/chroma          # persist the vector store
-      - model-cache:/root/.cache       # persist Whisper + MiniLM downloads
+      # ChromaDB vector store
+      - kb-store:/data/chroma
+
+      # Whisper + embedding model cache
+      - model-cache:/root/.cache
+
     restart: unless-stopped
 
+
 volumes:
+
+  # Ollama models including qwen3:8b
   ollama-models:
+
+  # Persistent ChromaDB knowledge base
   kb-store:
+
+  # Persistent Whisper + embedding model cache
   model-cache:
